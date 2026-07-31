@@ -1,0 +1,54 @@
+name: Construire les appli Mac (.dmg) et Windows (.exe)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer les dépendances
+        run: npm install
+
+      - name: Construire l'appli et le .dmg
+        run: npm run dist:mac
+
+      - name: Mettre le .dmg à disposition en téléchargement
+        uses: actions/upload-artifact@v4
+        with:
+          name: Facturo-Mac
+          path: release/*.dmg
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer les dépendances
+        run: npm install
+
+      - name: Construire l'appli et l'installeur .exe
+        run: npm run dist
+
+      - name: Mettre l'installeur à disposition en téléchargement
+        uses: actions/upload-artifact@v4
+        with:
+          name: Facturo-Windows
+          path: |
+            release/*.exe
