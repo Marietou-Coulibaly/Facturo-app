@@ -11,8 +11,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "app": "npm run build && electron .",
-    "dist": "npm run build && electron-builder --win",
-    "dist:mac": "npm run build && electron-builder --mac"
+   "dist": "npm run build && electron-builder --win --publish=never",
+  "dist:mac": "npm run build && electron-builder --mac --publish=never"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",
